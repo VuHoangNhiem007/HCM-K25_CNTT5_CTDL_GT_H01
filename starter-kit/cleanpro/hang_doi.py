@@ -36,6 +36,7 @@ class LinkedQueue:
             current = current.next
         return ket_qua
 
+    
     def enqueue(self, value):
         """Thêm value vào cuối hàng trong O(1)."""
         new_node = Node(value)
@@ -45,21 +46,26 @@ class LinkedQueue:
         else:
             self.tail.next = new_node
             self.tail = new_node
-            self._size += 1
+
+        self._size += 1
+
+
 
     def dequeue(self):
-        """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
-        (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
+        """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")."""
         if self.head is None:
             raise IndexError("hàng đợi rỗng")
-        else:
-            value = self.head
-            self.head = self.head.next
-            if self.head is None:
-                self.tail = None
-            self._size -= 1
-            
+
+        value = self.head.value
+        self.head = self.head.next
+
+        if self.head is None:
+            self.tail = None
+
+        self._size -= 1
+
         return value
+
 
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
@@ -68,5 +74,30 @@ class LinkedQueue:
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Đơn giặt có mã đơn giặt value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+
+        current = self.head
+        previous = None
+
+        # Tìm node đầu tiên có giá trị value
+        while current is not None and current.value != value:
+            previous = current
+            current = current.next
+
+        # Không tìm thấy value
+        if current is None:
+            return False
+
+        # Nếu node cần bỏ là node đầu tiên
+        if previous is None:
+            self.head = current.next
+        else:
+            previous.next = current.next
+
+        # Nếu node cần bỏ là node cuối cùng
+        if current == self.tail:
+            self.tail = previous
+
+        self._size -= 1
+
+        return True
+
