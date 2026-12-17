@@ -1,33 +1,33 @@
 # BÀI LÀM PHA 1 – HACKATHON 01
 
 - **Mã đề:** 08
-- **Họ tên:**
-- **Lớp:**
+- **Họ tên:** Vũ Hoàng Nhiệm
+- **Lớp:** CNTT5
 - **Link repository:**
-- **Hệ điều hành (Windows/macOS):**
+- **Hệ điều hành (Windows/macOS):**Windows
 - **Phiên bản Python (gõ `python --version`):**
 
 ## 4.1. Phân tích độ phức tạp
 
 | Hàm | Độ phức tạp thời gian (xấu nhất) | Lý do (một câu) |
 |---|---|---|
-| tim_don_giat | | |
-| loc_trung | | |
-| goi_het | | |
+| tim_don_giat | O(n) | Vì khi tìm đơn ở giữa thì sẽ tìm lâu, thời gian nhiều thì độ phức tạp tăng tương đương số đơn đặt |
+| loc_trung | O(n) | Vì nó sẽ lọc tùy theo mã đơn trùng có thể là 1 đơn trùng hay nhiều đơn trùng |
+| goi_het | O(1) | Thì dù bao nhiêu đơn hay phần tử thì đều chỉ cần 1 câu lệnh là gọi hết được |
 
 ## 4.2. Hàng đơn giặt chờ giặt
 
 > Chấm trực tiếp trên file cleanpro/hang_doi.py. Đánh dấu `[x]` vào các mục đã làm để tự kiểm tra.
 
-- [ ] enqueue
-- [ ] dequeue (gồm trường hợp hàng rỗng và lấy phần tử cuối cùng)
-- [ ] size
+- [ x ] enqueue
+- [ x ] dequeue (gồm trường hợp hàng rỗng và lấy phần tử cuối cùng)
+- [ x ] size
 
 ## 4.3. Lịch nhận đồ có nút Hoàn tác
 
 > Chấm trực tiếp trên file cleanpro/lich_nhan.py.
 
-- [ ] huy_nhan
+- [ x ] huy_nhan
 - [ ] hoan_tac
 
 ## 4.4. Nút Làm lại
